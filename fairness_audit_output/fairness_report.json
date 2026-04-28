@@ -1,0 +1,149 @@
+{
+  "model": {
+    "name": "Logistic Regression",
+    "accuracy": 1.0,
+    "classification_report": {
+      "0": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 3.0
+      },
+      "1": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 3.0
+      },
+      "accuracy": 1.0,
+      "macro avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 6.0
+      },
+      "weighted avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 6.0
+      }
+    }
+  },
+  "fairness": {
+    "metrics": {
+      "age": {
+        "demographic_parity_difference": 1.0,
+        "disparate_impact_ratio": 0.0,
+        "equalized_odds_difference": 1.0,
+        "group_positive_rates": {
+          "34": 0.0,
+          "36": 1.0,
+          "33": 0.0,
+          "40": 1.0,
+          "32": 0.0,
+          "47": 1.0
+        }
+      },
+      "gender": {
+        "demographic_parity_difference": 1.0,
+        "disparate_impact_ratio": 0.0,
+        "equalized_odds_difference": 1.0,
+        "group_positive_rates": {
+          "female": 0.0,
+          "male": 1.0
+        }
+      }
+    },
+    "assessments": {
+      "age": {
+        "risk_level": "High",
+        "bias_detected": true,
+        "issues": [
+          "Demographic parity difference = 1.000 (threshold: 0.1)",
+          "Disparate impact ratio = 0.000 (threshold: \u22650.8 \u2014 80% rule violation)",
+          "Equalized odds difference = 1.000 (threshold: 0.1)"
+        ],
+        "disadvantaged_group": "34",
+        "advantaged_group": "36",
+        "suggested_actions": [
+          "URGENT: Apply bias mitigation before deploying this model.",
+          "Consider Exponentiated Gradient or Adversarial Debiasing.",
+          "Audit training data for historical underrepresentation.",
+          "Disparate impact violates the 4/5ths rule \u2014 high legal risk in hiring/lending contexts."
+        ]
+      },
+      "gender": {
+        "risk_level": "High",
+        "bias_detected": true,
+        "issues": [
+          "Demographic parity difference = 1.000 (threshold: 0.1)",
+          "Disparate impact ratio = 0.000 (threshold: \u22650.8 \u2014 80% rule violation)",
+          "Equalized odds difference = 1.000 (threshold: 0.1)"
+        ],
+        "disadvantaged_group": "female",
+        "advantaged_group": "male",
+        "suggested_actions": [
+          "URGENT: Apply bias mitigation before deploying this model.",
+          "Consider Exponentiated Gradient or Adversarial Debiasing.",
+          "Audit training data for historical underrepresentation.",
+          "Disparate impact violates the 4/5ths rule \u2014 high legal risk in hiring/lending contexts."
+        ]
+      }
+    },
+    "overall_risk": "High"
+  },
+  "mitigation": {
+    "technique": "Exponentiated Gradient (DemographicParity)",
+    "accuracy_before": 1.0,
+    "accuracy_after": 0.5,
+    "metrics_before": {
+      "age": {
+        "demographic_parity_difference": 1.0,
+        "disparate_impact_ratio": 0.0,
+        "equalized_odds_difference": 1.0,
+        "group_positive_rates": {
+          "34": 0.0,
+          "36": 1.0,
+          "33": 0.0,
+          "40": 1.0,
+          "32": 0.0,
+          "47": 1.0
+        }
+      },
+      "gender": {
+        "demographic_parity_difference": 1.0,
+        "disparate_impact_ratio": 0.0,
+        "equalized_odds_difference": 1.0,
+        "group_positive_rates": {
+          "female": 0.0,
+          "male": 1.0
+        }
+      }
+    },
+    "metrics_after": {
+      "age": {
+        "demographic_parity_difference": 0.0,
+        "disparate_impact_ratio": 1.0,
+        "equalized_odds_difference": 1.0,
+        "group_positive_rates": {
+          "34": 1.0,
+          "36": 1.0,
+          "33": 1.0,
+          "40": 1.0,
+          "32": 1.0,
+          "47": 1.0
+        }
+      },
+      "gender": {
+        "demographic_parity_difference": 0.0,
+        "disparate_impact_ratio": 1.0,
+        "equalized_odds_difference": 1.0,
+        "group_positive_rates": {
+          "female": 1.0,
+          "male": 1.0
+        }
+      }
+    }
+  }
+}
